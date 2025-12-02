@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nepal TravelHub</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f7fa;
+      }
+      header {
+        background: #fff;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      header h2 {
+        margin: 0;
+      }
+      .container {
+        display: flex;
+        padding: 20px;
+      }
+      .filters {
+        width: 25%;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        height: fit-content;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .hotel-list {
+        width: 75%;
+        padding-left: 20px;
+      }
+      .hotel-card {
+        background: #fff;
+        display: flex;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .hotel-card img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+      }
+      .hotel-info {
+        padding: 20px;
+        width: 100%;
+      }
+      .hotel-info h3 {
+        margin: 0;
+      }
+      .price {
+        font-size: 22px;
+        color: #0078ff;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+      .btn {
+        background: #ff7a00;
+        color: #fff;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Nepal TravelHub</h2>
+    </header>
+
+    <div class="container">
+      <div class="filters">
+        <h3>Price per night</h3>
+        <input type="range" min="0" max="20000" value="5000" />
+
+        <h3>Star Rating</h3>
+        ★★★★★<br />
+        ★★★★☆<br />
+        ★★★☆☆<br />
+        ★★☆☆☆<br />
+
+        <h3>Amenities</h3>
+        <label><input type="checkbox" /> Free WiFi</label><br />
+        <label><input type="checkbox" /> Breakfast Included</label><br />
+        <label><input type="checkbox" /> Free Parking</label><br />
+        <label><input type="checkbox" /> Swimming Pool</label><br />
+        <label><input type="checkbox" /> Restaurant</label>
+      </div>
+
+      <div class="hotel-list">
+        <!-- Hotel 1 -->
+        <div class="hotel-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/2/22/Phewa_Lake_Pokhara.jpg"
+            alt="Pokhara Resort"
+          />
+          <div class="hotel-info">
+            <h3>Phewa Lakeside Resort</h3>
+            <p>Pokhara • 0.3 km from center</p>
+            <p>Free WiFi • Breakfast • Parking</p>
+            <p class="price">Rs. 8,500 / night</p>
+            <a href="details.php?hotel=Phewa" class="btn">View Details</a>
+          </div>
+        </div>
+
+        <!-- Hotel 2 -->
+        <div class="hotel-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/1/19/Boudhanath_Stupa%2C_Kathmandu.jpg"
+            alt="Kathmandu Hotel"
+          />
+          <div class="hotel-info">
+            <h3>Boudha Heritage Hotel</h3>
+            <p>Kathmandu • 0.1 km from Boudhanath</p>
+            <p>Free WiFi • Breakfast</p>
+            <p class="price">Rs. 6,200 / night</p>
+            <a href="details.php?hotel=Phewa" class="btn">View Details</a>
+          </div>
+        </div>
+
+        <!-- Hotel 3 -->
+        <div class="hotel-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Nagarkot_View.jpg"
+            alt="Nagarkot Resort"
+          />
+          <div class="hotel-info">
+            <h3>Nagarkot Mountain View Resort</h3>
+            <p>Nagarkot • Hilltop</p>
+            <p>WiFi • Parking • Breakfast</p>
+            <p class="price">Rs. 7,800 / night</p>
+            <a href="details.php?hotel=Phewa" class="btn">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

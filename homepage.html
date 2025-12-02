@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExploreEarth</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Autocomplete Suggestions */
+      #suggestions {
+        background: #fff;
+        color: #000;
+        border: 1px solid #00eaff;
+        max-height: 150px;
+        overflow-y: auto;
+        position: absolute;
+        width: 200px;
+        border-radius: 5px;
+        z-index: 100;
+      }
+      /* Hotel Cards */
+      .hotel-card {
+        background: rgba(8, 27, 62, 0.85);
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        color: #fff;
+      }
+      .hotel-card img {
+        border-radius: 5px;
+        margin: 5px 0;
+      }
+      .hotel-card button {
+        background: #00eaff;
+        color: #1e293b;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+      }
+      .hotel-card button:hover {
+        background: #06b6d4;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="div.abc">
+      <nav>
+        <h1 id="a"><a href="homepage.html" id="b">N-ExploreEra 🌏</a></h1>
+        <ul>
+          <a class="b" href="homepage.html"><li>Home</li></a>
+          <a class="b" href="aboutus.html"><li>About</li></a>
+          <a class="b" href="services.html"><li>Services</li></a>
+          <a class="b" href="contact.html"><li>Contact Us</li></a>
+        </ul>
+        <a href="userprofile.html" id="profileLink" title="Profile">
+          <img
+            id="profileImg"
+            src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile"
+            class="logosubarna"
+          />
+        </a>
+      </nav>
+    </div>
+
+    <section class="Section">
+      <h2 id="h2">Made to Travel</h2>
+      <div class="div1">
+        <div class="div10">
+          <p id="qw">
+            <button id="button4" class="bbb" onclick="showContent('flight')">
+              Flight ✈️
+            </button>
+            <button id="button5" class="bbb" onclick="showContent('car')">
+              Cars 🚗
+            </button>
+            <button id="button6" class="bbb" onclick="showContent('things')">
+              Location
+            </button>
+          </p>
+        </div>
+        <br />
+        <div id="content-area" class="div1">
+          <h2 id="content-title">Welcome to ExploreEarth 🌏</h2>
+          <p id="content-text">
+            Choose a travel option above to explore the world your way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="div4">
+      <p>Set your calendars. Don’t forget!</p>
+    </div>
+
+    <script>
+      const locations = [
+        "Bara",
+        "Bhaktapur",
+        "Bhojpur",
+        "Chitwan",
+        "Dadeldhura",
+        "Dailekh",
+        "Dang",
+        "Darchula",
+        "Dhading",
+        "Dhankuta",
+        "Dhanusha",
+        "Dolakha",
+        "Dolpa",
+        "Doti",
+        "Gorkha",
+        "Gulmi",
+        "Humla",
+        "Ilam",
+        "Jajarkot",
+        "Jhapa",
+        "Jumla",
+        "Kailali",
+        "Kalikot",
+        "Kanchanpur",
+        "Kapilvastu",
+        "Kaski",
+        "Kathmandu",
+        "Kavrepalanchok",
+        "Khotang",
+        "Lalitpur",
+        "Lamjung",
+        "Mahottari",
+        "Makwanpur",
+        "Manang",
+        "Morang",
+        "Mugu",
+        "Mustang",
+        "Myagdi",
+        "Nawalpur",
+        "Nuwakot",
+        "Okhaldhunga",
+        "Palpa",
+        "Panchthar",
+        "Parsa",
+        "Ramechhap",
+        "Rasuwa",
+        "Rautahat",
+        "Rolpa",
+        "Rukum East",
+        "Rukum West",
+        "Rupandehi",
+        "Salyan",
+        "Sankhuwasabha",
+        "Saptari",
+        "Sarlahi",
+        "Sindhuli",
+        "Sindhupalchok",
+        "Siraha",
+        "Solukhumbu",
+        "Sunsari",
+        "Surkhet",
+        "Syangja",
+        "Tanahun",
+        "Taplejung",
+        "Terhathum",
+        "Udayapur",
+        "Bardiya",
+        "Rara Lake",
+        "Nagarkot",
+        "Bandipur",
+        "Dhulikhel",
+        "Janakpur",
+        "Sagarmatha National Park",
+      ];
+
+      function showContent(option) {
+        const contentArea = document.getElementById("content-area");
+        let html = "";
+
+        if (option === "flight") {
+          html = `
+            <form class="travel-form">
+              <input type="text" placeholder="From" style="background-color:transparent">
+              <input type="text" placeholder="To">
+              <input type="date">
+              <a href="https://www.tiairport.com.np/all-flights?utm_source=chatgpt.com">
+                <button type="button">Search</button>
+              </a>
+            </form>
+          `;
+        } else if (option === "car") {
+          html = `
+            <form class="travel-form">
+              <input type="text" placeholder="Pickup location">
+              <input type="text" placeholder="Drop-off Location:">
+              <input type="date">
+              <button type="button">Find Cars</button>
+            </form>
+          `;
+        } else if (option === "things") {
+          html = `
+            <form class="travel-form" onsubmit="return searchHotels()">
+              <input type="text" placeholder="Where are you going?" id="location-input" oninput="autocompleteLocation(this.value)">
+              <button type="submit">Search</button><BR><BR><br>
+              <div id="suggestions"></div>
+            </form>
+          `;
+        }
+
+        contentArea.style.opacity = 0;
+        setTimeout(() => {
+          contentArea.innerHTML = html;
+          contentArea.style.opacity = 1;
+        }, 200);
+      }
+
+      function autocompleteLocation(input) {
+        let suggestionsDiv = document.getElementById("suggestions");
+        suggestionsDiv.innerHTML = "";
+        if (input.length === 0) return;
+        let matches = locations.filter((loc) =>
+          loc.toLowerCase().startsWith(input.toLowerCase())
+        );
+        matches.forEach((match) => {
+          let div = document.createElement("div");
+          div.style.cursor = "pointer";
+          div.style.padding = "5px";
+          div.innerText = match;
+          div.onclick = () => {
+            document.getElementById("location-input").value = match;
+            suggestionsDiv.innerHTML = "";
+          };
+          suggestionsDiv.appendChild(div);
+        });
+      }
+
+      function fetchHotels(location) {
+        fetch("get_hotels.php?location=" + location)
+          .then((response) => response.json())
+          .then((data) => {
+            const container = document.getElementById("content-area");
+            container.innerHTML = "<h2>Hotels in " + location + "</h2>";
+            if (data.length === 0) {
+              container.innerHTML += "<p>No hotels found in this location.</p>";
+              return;
+            }
+            data.forEach((hotel) => {
+              container.innerHTML += `
+                <div class="hotel-card">
+                  <h3>${hotel.name} (${hotel.rating}⭐)</h3>
+                  <img src="${hotel.photo_url}" alt="${hotel.name}" width="150">
+                  <p>${hotel.description}</p>
+                  <button onclick="window.location='hotel_detail.html?id=${hotel.id}'">More Info / Book</button>
+                </div><hr>
+              `;
+            });
+          });
+      }
+
+      function searchHotels() {
+        const location = document.getElementById("location-input").value;
+        if (location) fetchHotels(location);
+        return false;
+      }
+
+      // Load default hotels (Pokhara)
+      fetchHotels("Pokhara");
+
+      // --- NEW: Update nav profile picture ---
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      const profileImg = document.getElementById("profileImg");
+      const profileLink = document.getElementById("profileLink");
+
+      if (user) {
+        if (user.avatar) profileImg.src = user.avatar;
+        if (user.username) profileLink.title = user.username; // dynamic tooltip
+      }
+    </script>
+    <div id="div09"></div>
+  </body>
+</html>
